@@ -1,182 +1,208 @@
 # 🛡️ TRINETRA
 
-### Cyber Resilience & Ransomware Defense Platform
+### Cyber Resilience & Ransomware Defense
 
-TRINETRA is a multi-agent ransomware defense platform designed to **detect, analyze, contain, and recover from ransomware attacks**.
+TRINETRA is an interactive cybersecurity platform designed to demonstrate how a multi-agent ransomware defense system detects, analyzes, contains, and recovers from ransomware attacks.
 
-It provides an interactive security dashboard that reconstructs the attack lifecycle, shows how each defense agent responds, tracks affected files and processes, and provides a complete attack replay and recovery view.
-
----
-
-## 🚨 What TRINETRA Does
-
-```text
-Ransomware Attack
-       ↓
-   Detection
-       ↓
- Behavioral Analysis
-       ↓
- Threat Decision
-       ↓
-   Containment
-       ↓
-    Recovery
-```
-
-TRINETRA combines multiple specialized agents to provide layered ransomware protection.
+The website provides a public product experience along with an authenticated security dashboard where users can monitor protection, simulate attacks, inspect incidents, replay attack timelines, and view recovery activity.
 
 ---
 
-## 🤖 Defense Agents
+## 🌐 Website
 
-| Agent             | Responsibility                                          |
-| ----------------- | ------------------------------------------------------- |
-| **Gatekeeper**    | URL, DNS, phishing and file screening                   |
-| **Watchdog**      | Filesystem and suspicious activity monitoring           |
-| **Risk Analyzer** | Behavioral analysis, anomaly detection and risk scoring |
-| **Policy Engine** | Threat validation and response decisions                |
-| **Enforcer**      | Process termination, isolation and containment          |
-| **Vaultkeeper**   | Protected backups, integrity verification and recovery  |
+The TRINETRA website consists of two main experiences:
+
+### Landing Website
+
+The public-facing website introduces TRINETRA through:
+
+* Product overview
+* How TRINETRA works
+* Multi-agent architecture
+* Defense agent descriptions
+* Key features
+* Attack lifecycle
+* Developer information
+* Contact section
+* Software download
+* Login / Sign Up
+
+### Security Dashboard
+
+After authentication, users can access the TRINETRA security dashboard.
+
+Dashboard modules include:
+
+* **Home** — system protection and security overview
+* **Protection** — monitor TRINETRA's defense agents
+* **Recovery** — manage trusted recovery versions
+* **Incident** — inspect detected threats
+* **Attack Replay** — reconstruct the attack timeline
+* **History** — view previous incidents
+* **Settings** — configure protection preferences
 
 ---
 
 ## 🎬 Attack Replay
 
-One of TRINETRA's core features is **Attack Replay**.
+The website's primary interactive feature is the **Attack Replay**.
 
-The system reconstructs the complete attack sequence using timestamped events:
+It reconstructs a ransomware incident using timestamped events and visualizes the complete attack lifecycle:
 
 ```text
-10:31:04  Suspicious activity detected
-10:31:17  Files modified
-10:31:29  Watchdog triggered
-10:31:35  Risk analysis performed
-10:31:41  Threat classified
-10:31:43  Attack contained
-10:32:02  Recovery initiated
-10:32:41  Recovery verified
+Attack
+  ↓
+Detection
+  ↓
+Analysis
+  ↓
+Threat Decision
+  ↓
+Containment
+  ↓
+Recovery
 ```
 
-Users can replay the attack and inspect:
+Users can observe:
 
-* File activity
-* Process activity
+* Attack timestamps
+* Files affected
+* Suspicious processes
 * Risk-score changes
-* Agent actions
+* Agent activity
 * Detection signals
 * Containment actions
 * Recovery events
 
+The replay can be played at different speeds to visualize how the incident progressed.
+
 ---
 
-## 📊 Dashboard
+## 🤖 TRINETRA Defense Agents
 
-The authenticated TRINETRA dashboard provides:
+The dashboard represents six specialized agents:
 
-* System protection status
-* Real-time risk score
-* Agent monitoring
-* Incident management
-* File activity
-* Recovery points
-* Attack history
-* Attack replay
-* Incident reports
-* Security settings
+| Agent             | Role                                     |
+| ----------------- | ---------------------------------------- |
+| **Gatekeeper**    | URL, DNS, phishing and file screening    |
+| **Watchdog**      | Filesystem and activity monitoring       |
+| **Risk Analyzer** | Behavioral analysis and risk scoring     |
+| **Policy Engine** | Threat validation and response decisions |
+| **Enforcer**      | Threat containment and response          |
+| **Vaultkeeper**   | Protected backup and recovery            |
 
 ---
 
 ## 🧪 Attack Simulation
 
-The current prototype uses **mock attack data** to simulate ransomware scenarios.
+The current website uses **mock backend data** to demonstrate ransomware scenarios.
 
-Example flow:
+A simulation can trigger a sequence such as:
 
 ```text
-Attack starts
-     ↓
-Files modified
-     ↓
-Watchdog detects anomaly
-     ↓
-Risk Analyzer calculates risk
-     ↓
-Policy Engine classifies threat
-     ↓
-Enforcer contains attack
-     ↓
-Vaultkeeper restores files
+Suspicious Activity
+        ↓
+File Modifications
+        ↓
+Watchdog Detection
+        ↓
+Risk Analysis
+        ↓
+Policy Decision
+        ↓
+Threat Containment
+        ↓
+Recovery
+        ↓
+System Restored
 ```
 
-The mock event architecture is designed so that it can later be connected to real endpoint telemetry and backend services.
+This allows the complete dashboard experience to be demonstrated before integration with the real TRINETRA backend.
 
 ---
 
-## 🏗️ Architecture
+## 🎨 Design
+
+The landing page uses a modern cybersecurity aesthetic featuring:
+
+* Dark interface
+* Red security accents
+* White typography
+* Interactive elements
+* Security-inspired animations
+* Terminal-style visuals
+
+The authenticated dashboard uses a clean, professional security-software interface optimized for monitoring and incident analysis.
+
+---
+
+## 🏗️ Website Flow
 
 ```text
-                    TRINETRA
+Landing Page
+     │
+     ├── Explore TRINETRA
+     ├── Features
+     ├── How It Works
+     └── Login / Sign Up
+              │
+              ▼
+          Authentication
+              │
+              ▼
+          Dashboard
+              │
+      ┌───────┼────────┐
+      ▼       ▼        ▼
+ Protection Recovery Incident
                        │
-          ┌────────────┴────────────┐
-          │                         │
-      Detection                 Recovery
-          │                         │
-   ┌──────┴──────┐             Vaultkeeper
-   │             │                  │
-Gatekeeper    Watchdog              │
-   │             │                  │
-   └──────┬──────┘                  │
-          ↓                         │
-    Risk Analyzer                   │
-          ↓                         │
-    Policy Engine                   │
-          ↓                         │
-       Enforcer ────────────────────┘
+                       ▼
+                 Attack Replay
+                       │
+                       ▼
+                    Recovery
 ```
 
 ---
 
-## 🔐 Security Focus
+## 💻 Tech Stack
 
-TRINETRA focuses on:
-
-* Behavioral ransomware detection
-* Multi-signal threat analysis
-* Real-time containment
-* Protected recovery
-* File integrity verification
-* Explainable risk scoring
-* Attack reconstruction
+* HTML
+* CSS
+* JavaScript
+* [Add your framework here if applicable]
+* Mock API / JSON data
+* [Add backend technology when integrated]
 
 ---
 
 ## 🚀 Current Status
 
-**Prototype / Development**
+**Frontend Prototype**
 
-Currently, the dashboard operates using mock backend data and simulated attack events.
+The current version focuses on the website experience, authenticated dashboard, interactive attack simulation, and attack replay using mock data.
 
-Future integrations include:
+The architecture is designed to later connect with the actual TRINETRA backend and real security telemetry.
 
-* Real endpoint telemetry
-* Filesystem monitoring
+---
+
+## 🔮 Future Integration
+
+The website can later be connected to:
+
+* Real filesystem telemetry
 * Process monitoring
 * Network activity
-* ML-based detection
-* Secure backup infrastructure
+* Machine-learning detection
+* Agent outputs
+* Secure backup systems
 * Automated recovery
+* Real-time incident events
 
 ---
 
-## 👥 Team
+## 📌 Vision
 
-Built by the TRINETRA development team- CIPHER SYNDICATE
+**TRINETRA — Protect. Detect. Contain. Recover.**
 
----
-
-## 📌 Project Vision
-
-> **Protect. Detect. Contain. Recover.**
-
-TRINETRA aims to turn ransomware defense from a reactive process into a continuous cycle of **detection, intelligent response and trusted recovery**.
+A visual security experience that allows users not only to know that an attack occurred, but to understand **how it happened, how TRINETRA responded, and how the system recovered.**
