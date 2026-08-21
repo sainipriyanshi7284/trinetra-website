@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRINETRA — Cyber Resilience & Ransomware Defense</title>
+  <meta name="description" content="TRINETRA is the next-generation ransomware defense platform. Six intelligent agents working in unison to detect, analyze, contain, and recover from cyber threats in real time.">
+  <meta property="og:title" content="TRINETRA — Cyber Resilience & Ransomware Defense">
+  <meta property="og:description" content="Six intelligent agents. One unified defense. TRINETRA stops ransomware before it stops you.">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+<!-- ── NAVIGATION ─────────────────────────────────────── -->
+<nav class="nav" id="main-nav" role="navigation" aria-label="Main navigation">
+  <a href="index.html" class="nav-logo" aria-label="TRINETRA Home">
+    <div class="nav-logo-icon" aria-hidden="true">🛡</div>
+    <div>
+      <div class="nav-logo-name">TRINE<span>TRA</span></div>
+    </div>
+  </a>
+
+  <div class="nav-links" role="menubar">
+    <a href="#overview"  class="nav-link" role="menuitem">Overview</a>
+    <a href="#how-it-works" class="nav-link" role="menuitem">How It Works</a>
+    <a href="#agents"    class="nav-link" role="menuitem">Agents</a>
+    <a href="#features"  class="nav-link" role="menuitem">Features</a>
+    <a href="#team"      class="nav-link" role="menuitem">Team</a>
+    <a href="#contact"   class="nav-link" role="menuitem">Contact</a>
+  </div>
+
+  <div class="nav-actions">
+    <a href="login.html" class="btn btn-ghost btn-sm" id="nav-login-btn">Login</a>
+    <a href="signup.html" class="btn btn-primary btn-sm" id="nav-signup-btn">Sign Up</a>
+    <a href="#download" class="btn btn-outline-red btn-sm" id="nav-download-btn">⬇ Download</a>
+  </div>
+</nav>
+
+<!-- Toast container -->
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- ── HERO ───────────────────────────────────────────── -->
+<section class="hero" id="hero" aria-label="Hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-glow-secondary" aria-hidden="true"></div>
+  <div class="hero-scanline" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow" role="doc-subtitle">
+      <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+      Next-Generation Ransomware Defense
+    </div>
+
+    <h1 class="hero-title font-display" aria-label="TRINETRA">
+      <span class="hero-title-glow">TRINETRA</span>
+    </h1>
+
+    <p class="hero-subtitle font-mono" aria-label="Cyber Resilience & Ransomware Defense">
+      Cyber Resilience &amp; Ransomware Defense
+    </p>
+
+    <p class="hero-desc">
+      Six intelligent agents working in unison — detecting threats before they spread,
+      containing ransomware in seconds, and recovering your data without paying a ransom.
+      <br><strong style="color:var(--white-800)">Your files. Your control. Always.</strong>
+    </p>
+
+    <div class="hero-ctas">
+      <a href="login.html" class="btn btn-primary btn-xl" id="hero-dashboard-btn">
+        🚀 Launch Dashboard
+      </a>
+      <a href="#how-it-works" class="btn btn-ghost btn-xl" id="hero-learn-btn">
+        See How It Works
+      </a>
+      <a href="#download" class="btn btn-outline-red btn-xl" id="hero-download-btn">
+        ⬇ Download Software
+      </a>
+    </div>
+
+    <div class="hero-stats" aria-label="Key statistics">
+      <div class="hero-stat" style="text-align:center">
+        <div class="hero-stat-value" data-count="99" data-suffix=".9%">0%</div>
+        <div class="hero-stat-label">Detection Rate</div>
+      </div>
+      <div style="width:1px;height:40px;background:rgba(255,255,255,0.08)" aria-hidden="true"></div>
+      <div class="hero-stat" style="text-align:center">
+        <div class="hero-stat-value" data-count="3" data-suffix="s">0s</div>
+        <div class="hero-stat-label">Avg Containment</div>
+      </div>
+      <div style="width:1px;height:40px;background:rgba(255,255,255,0.08)" aria-hidden="true"></div>
+      <div class="hero-stat" style="text-align:center">
+        <div class="hero-stat-value" data-count="100" data-suffix="%">0%</div>
+        <div class="hero-stat-label">File Recovery Rate</div>
+      </div>
+      <div style="width:1px;height:40px;background:rgba(255,255,255,0.08)" aria-hidden="true"></div>
+      <div class="hero-stat" style="text-align:center">
+        <div class="hero-stat-value" data-count="6">0</div>
+        <div class="hero-stat-label">Active Agents</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCT OVERVIEW ──────────────────────────────── -->
+<section class="section section-alt" id="overview" aria-labelledby="overview-title">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label" aria-hidden="true">Product Overview</div>
+      <h2 class="section-title" id="overview-title">Built for the Modern Threat Landscape</h2>
+      <p class="section-desc">
+        TRINETRA isn't just another antivirus. It's a multi-agent resilience system that
+        watches, learns, and fights back — automatically.
+      </p>
+    </div>
+
+    <div class="overview-grid">
+      <div class="overview-card reveal" style="transition-delay:0.1s">
+        <span class="overview-icon" aria-hidden="true">🧠</span>
+        <h3 class="overview-title">Multi-Agent Intelligence</h3>
+        <p class="overview-desc">
+          Six specialized agents collaborate in real time — each covering a distinct defensive
+          layer, from process monitoring to encrypted backup recovery.
+        </p>
+      </div>
+      <div class="overview-card reveal" style="transition-delay:0.2s">
+        <span class="overview-icon" aria-hidden="true">⚡</span>
+        <h3 class="overview-title">Sub-Second Response</h3>
+        <p class="overview-desc">
+          From the first suspicious write to full containment in under 3 seconds.
+          No human intervention required. No ransom paid. Ever.
+        </p>
+      </div>
+      <div class="overview-card reveal" style="transition-delay:0.3s">
+        <span class="overview-icon" aria-hidden="true">🔒</span>
+        <h3 class="overview-title">Zero-Loss Recovery</h3>
+        <p class="overview-desc">
+          Cryptographically verified file snapshots ensure you always have a trusted
+          restore point — even if ransomware encrypts every file on disk.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ──────────────────────────────────── -->
+<section class="section" id="how-it-works" aria-labelledby="hiw-title">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label" aria-hidden="true">Attack Flow</div>
+      <h2 class="section-title" id="hiw-title">How TRINETRA Stops Ransomware</h2>
+      <p class="section-desc">
+        Every ransomware attack follows a pattern. TRINETRA intercepts it at every stage.
+      </p>
+    </div>
+
+    <!-- Attack Flow Diagram -->
+    <div class="flow-diagram reveal" role="img" aria-label="Ransomware attack flow showing how TRINETRA intercepts threats">
+
+      <!-- Threat node -->
+      <div class="flow-node attack" id="flow-attack" title="Ransomware executes and starts encrypting files">
+        <div class="flow-node-inner">
+          <span class="flow-node-icon" aria-hidden="true">💀</span>
+          <div class="flow-node-label">Ransomware</div>
+          <div class="flow-node-sub">Attack begins</div>
+        </div>
+      </div>
+
+      <div class="flow-arrow" aria-hidden="true">
+        <div class="flow-arrow-line"></div>
+        <div class="flow-arrow-head"></div>
+      </div>
+
+      <div class="flow-node" id="flow-gatekeeper" title="Gatekeeper monitors all process creation">
+        <div class="flow-node-inner">
+          <span class="flow-node-icon" aria-hidden="true">🛡</span>
+          <div class="flow-node-label">Gatekeeper</div>
+          <div class="flow-node-sub">Process monitor</div>
+        </div>
+      </div>
+
+      <div class="flow-arrow" aria-hidden="true">
+        <div class="flow-arrow-line"></div>
+        <div class="flow-arrow-head"></div>
+      </div>
+
+      <div class="flow-node" id="flow-watchdog" title="Watchdog detects anomalous file modification patterns">
+        <div class="flow-node-inner">
+          <span class="flow-node-icon" aria-hidden="true">👁</span>
+          <div class="flow-node-label">Watchdog</div>
+          <div class="flow-node-sub">Behavior detect</div>
+        </div>
+      </div>
+
+      <div class="flow-arrow" aria-hidden="true">
+        <div class="flow-arrow-line"></div>
+        <div class="flow-arrow-head"></div>
+      </div>
+
+      <div class="flow-node" id="flow-risk" title="Risk Analyzer computes threat score from all signals">
+        <div class="flow-node-inner">
+          <span class="flow-node-icon" aria-hidden="true">📊</span>
+          <div class="flow-node-label">Risk Analyzer</div>
+          <div class="flow-node-sub">Threat scoring</div>
+        </div>
+      </div>
+
+      <div class="flow-arrow" aria-hidden="true">
+        <div class="flow-arrow-line"></div>
+        <div class="flow-arrow-head"></div>
+      </div>
+
+      <div class="flow-node" id="flow-policy" title="Policy Engine decides the automated response">
+        <div class="flow-node-inner">
+          <span class="flow-node-icon" aria-hidden="true">⚖</span>
+          <div class="flow-node-label">Policy Engine</div>
+          <div class="flow-node-sub">Decision maker</div>
+        </div>
+      </div>
+
+      <div class="flow-arrow" aria-hidden="true">
+        <div class="flow-arrow-line"></div>
+        <div class="flow-arrow-head"></div>
+      </div>
+
+      <!-- Split: Enforcer + Vaultkeeper -->
+      <div class="flow-split">
+        <div class="flow-node" id="flow-enforcer" title="Enforcer kills the process and blocks further damage">
+          <div class="flow-node-inner">
+            <span class="flow-node-icon" aria-hidden="true">⚡</span>
+            <div class="flow-node-label">Enforcer</div>
+            <div class="flow-node-sub">Contain threat</div>
+          </div>
+        </div>
+        <div class="flow-node resolved" id="flow-vaultkeeper" title="Vaultkeeper restores files from trusted snapshots">
+          <div class="flow-node-inner">
+            <span class="flow-node-icon" aria-hidden="true">🔒</span>
+            <div class="flow-node-label">Vaultkeeper</div>
+            <div class="flow-node-sub">Recover files</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Process steps -->
+    <div class="process-flow reveal">
+      <div class="process-step">
+        <div class="process-num" aria-hidden="true">01</div>
+        <div class="process-label">Detect</div>
+        <div class="process-desc">Watchdog identifies anomalous write patterns, entropy spikes, and canary triggers</div>
+      </div>
+      <div class="process-step">
+        <div class="process-num" aria-hidden="true">02</div>
+        <div class="process-label">Analyze</div>
+        <div class="process-desc">Risk Analyzer combines signals into a real-time threat score with classification</div>
+      </div>
+      <div class="process-step">
+        <div class="process-num" aria-hidden="true">03</div>
+        <div class="process-label">Contain</div>
+        <div class="process-desc">Enforcer terminates the ransomware process and blocks all further file access</div>
+      </div>
+      <div class="process-step">
+        <div class="process-num" aria-hidden="true">04</div>
+        <div class="process-label">Recover</div>
+        <div class="process-desc">Vaultkeeper restores affected files from the last cryptographically verified snapshot</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AGENT CARDS ───────────────────────────────────── -->
+<section class="section section-alt" id="agents" aria-labelledby="agents-title">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label" aria-hidden="true">Defense Layer</div>
+      <h2 class="section-title" id="agents-title">Meet the Six Agents</h2>
+      <p class="section-desc">
+        Each agent is a specialized subsystem with a distinct role.
+        Together, they form an unbreakable defense chain.
+      </p>
+    </div>
+
+    <div class="agents-grid">
+      <!-- Gatekeeper -->
+      <article class="agent-card reveal" style="transition-delay:0.05s">
+        <div class="agent-number">AGENT 01</div>
+        <span class="agent-icon" aria-hidden="true">🛡</span>
+        <h3 class="agent-name">Gatekeeper</h3>
+        <p class="agent-desc">
+          First line of defense. Monitors all process creation and file access attempts,
+          blocking known malicious signatures before they can execute.
+        </p>
+        <span class="agent-tag">Process Monitor</span>
+      </article>
+
+      <!-- Watchdog -->
+      <article class="agent-card reveal" style="transition-delay:0.1s">
+        <div class="agent-number">AGENT 02</div>
+        <span class="agent-icon" aria-hidden="true">👁</span>
+        <h3 class="agent-name">Watchdog</h3>
+        <p class="agent-desc">
+          Behavioral anomaly detector. Tracks file modification velocity, entropy changes,
+          and canary file triggers to identify ransomware activity in real time.
+        </p>
+        <span class="agent-tag">Behavioral Analysis</span>
+      </article>
+
+      <!-- Risk Analyzer -->
+      <article class="agent-card reveal" style="transition-delay:0.15s">
+        <div class="agent-number">AGENT 03</div>
+        <span class="agent-icon" aria-hidden="true">📊</span>
+        <h3 class="agent-name">Risk Analyzer</h3>
+        <p class="agent-desc">
+          Continuous threat scoring engine. Combines signals from all agents to compute
+          a real-time risk score and determine threat classification.
+        </p>
+        <span class="agent-tag">Threat Intelligence</span>
+      </article>
+
+      <!-- Policy Engine -->
+      <article class="agent-card reveal" style="transition-delay:0.2s">
+        <div class="agent-number">AGENT 04</div>
+        <span class="agent-icon" aria-hidden="true">⚖</span>
+        <h3 class="agent-name">Policy Engine</h3>
+        <p class="agent-desc">
+          Decision arbiter. Evaluates threat classifications against defined security policies
+          and determines the appropriate automated response action.
+        </p>
+        <span class="agent-tag">Policy & Decision</span>
+      </article>
+
+      <!-- Enforcer -->
+      <article class="agent-card reveal" style="transition-delay:0.25s">
+        <div class="agent-number">AGENT 05</div>
+        <span class="agent-icon" aria-hidden="true">⚡</span>
+        <h3 class="agent-name">Enforcer</h3>
+        <p class="agent-desc">
+          Rapid containment agent. Executes policy decisions by isolating processes,
+          blocking network access, and preventing further file damage — in milliseconds.
+        </p>
+        <span class="agent-tag">Containment</span>
+      </article>
+
+      <!-- Vaultkeeper -->
+      <article class="agent-card reveal" style="transition-delay:0.3s">
+        <div class="agent-number">AGENT 06</div>
+        <span class="agent-icon" aria-hidden="true">🔒</span>
+        <h3 class="agent-name">Vaultkeeper</h3>
+        <p class="agent-desc">
+          Recovery orchestrator. Maintains cryptographically verified file snapshots and
+          orchestrates restoration from trusted backup points — zero ransom, zero data loss.
+        </p>
+        <span class="agent-tag">Recovery</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── KEY FEATURES ──────────────────────────────────── -->
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label" aria-hidden="true">Capabilities</div>
+      <h2 class="section-title" id="features-title">Enterprise-Grade Features</h2>
+      <p class="section-desc">
+        Everything a modern security team needs, packed into one intelligent platform.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-item reveal" style="transition-delay:0.05s">
+        <span class="feature-icon" aria-hidden="true">🕵️</span>
+        <h3 class="feature-title">Canary File Detection</h3>
+        <p class="feature-desc">Decoy files trigger instant alerts when any unauthorized process modifies them.</p>
+      </div>
+      <div class="feature-item reveal" style="transition-delay:0.1s">
+        <span class="feature-icon" aria-hidden="true">📈</span>
+        <h3 class="feature-title">Entropy Analysis</h3>
+        <p class="feature-desc">Detects encryption in progress by measuring file entropy in real time.</p>
+      </div>
+      <div class="feature-item reveal" style="transition-delay:0.15s">
+        <span class="feature-icon" aria-hidden="true">🔄</span>
+        <h3 class="feature-title">Continuous Backup</h3>
+        <p class="feature-desc">Versioned file snapshots saved continuously — restore from any point in time.</p>
+      </div>
+      <div class="feature-item reveal" style="transition-delay:0.2s">
+        <span class="feature-icon" aria-hidden="true">🌐</span>
+        <h3 class="feature-title">Network Isolation</h3>
+        <p class="feature-desc">Automatically cuts off C2 communication when ransomware is detected.</p>
+      </div>
+      <div class="feature-item reveal" style="transition-delay:0.25s">
+        <span class="feature-icon" aria-hidden="true">🔐</span>
+        <h3 class="feature-title">Cryptographic Verification</h3>
+        <p class="feature-desc">Every backup is signed — ensuring your restore point hasn't been tampered with.</p>
+      </div>
+      <div class="feature-item reveal" style="transition-delay:0.3s">
+        <span class="feature-icon" aria-hidden="true">📋</span>
+        <h3 class="feature-title">Incident Reporting</h3>
+        <p class="feature-desc">Detailed forensic reports of every attack — what happened, when, and how it was stopped.</p>
+      </div>
+      <div class="feature-item reveal" style="transition-delay:0.35s">
+        <span class="feature-icon" aria-hidden="true">⚙️</span>
+        <h3 class="feature-title">Policy Customization</h3>
+        <p class="feature-desc">Configure automated response rules to match your organization's risk tolerance.</p>
+      </div>
+      <div class="feature-item reveal" style="transition-delay:0.4s">
+        <span class="feature-icon" aria-hidden="true">🖥️</span>
+        <h3 class="feature-title">Live Dashboard</h3>
+        <p class="feature-desc">Real-time visibility into all agents, risk scores, and protected files from one screen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MEET THE TEAM ─────────────────────────────────── -->
+<section class="section section-alt" id="team" aria-labelledby="team-title">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label" aria-hidden="true">The Builders</div>
+      <h2 class="section-title" id="team-title">Meet the Developers</h2>
+      <p class="section-desc">
+        TRINETRA was built by a passionate team of cybersecurity engineers and researchers
+        dedicated to making ransomware defense accessible to everyone.
+      </p>
+    </div>
+
+    <div class="team-grid">
+      <article class="team-card reveal" style="transition-delay:0.05s">
+        <div class="team-avatar" aria-hidden="true">P</div>
+        <h3 class="team-name">Priyanshi Saini</h3>
+        <div class="team-role">Lead Architect</div>
+        <p class="team-bio">Designed the multi-agent defense framework and core orchestration layer.</p>
+      </article>
+      <article class="team-card reveal" style="transition-delay:0.1s">
+        <div class="team-avatar" aria-hidden="true" style="background:linear-gradient(135deg,#1a4a8a,#2563eb)">A</div>
+        <h3 class="team-name">Aditya Sharma</h3>
+        <div class="team-role">Security Engineer</div>
+        <p class="team-bio">Built the Watchdog behavioral engine and entropy analysis subsystem.</p>
+      </article>
+      <article class="team-card reveal" style="transition-delay:0.15s">
+        <div class="team-avatar" aria-hidden="true" style="background:linear-gradient(135deg,#065f46,#059669)">R</div>
+        <h3 class="team-name">Rohan Verma</h3>
+        <div class="team-role">Backend Engineer</div>
+        <p class="team-bio">Developed the Policy Engine decision logic and Vaultkeeper recovery protocols.</p>
+      </article>
+      <article class="team-card reveal" style="transition-delay:0.2s">
+        <div class="team-avatar" aria-hidden="true" style="background:linear-gradient(135deg,#4c1d95,#7c3aed)">N</div>
+        <h3 class="team-name">Neha Kapoor</h3>
+        <div class="team-role">ML Researcher</div>
+        <p class="team-bio">Designed the Risk Analyzer's threat scoring model and classification algorithms.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ───────────────────────────────────────── -->
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label" aria-hidden="true">Get In Touch</div>
+      <h2 class="section-title" id="contact-title">Contact Us</h2>
+    </div>
+
+    <div class="contact-section">
+      <div class="contact-info reveal">
+        <h3>Ready to defend your data?</h3>
+        <p>
+          Whether you're a security researcher, enterprise team, or individual looking to protect
+          your files — we'd love to hear from you.
+        </p>
+        <div class="contact-item">
+          <div class="contact-item-icon" aria-hidden="true">📧</div>
+          <span>contact@trinetra.io</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon" aria-hidden="true">🐙</div>
+          <span>github.com/trinetra-security</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon" aria-hidden="true">🐦</div>
+          <span>@TrinetraSec</span>
+        </div>
+        <div style="margin-top:32px">
+          <a href="login.html" class="btn btn-primary" id="contact-cta-btn">
+            🚀 Try the Dashboard
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form reveal" style="transition-delay:0.15s">
+        <form id="contact-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="contact-name">Your Name</label>
+            <input type="text" id="contact-name" class="form-input" placeholder="Jane Doe" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-email">Email Address</label>
+            <input type="email" id="contact-email" class="form-input" placeholder="jane@company.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-subject">Subject</label>
+            <input type="text" id="contact-subject" class="form-input" placeholder="I want to know about...">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-message">Message</label>
+            <textarea id="contact-message" class="form-input form-textarea" placeholder="Tell us about your use case..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%" id="contact-submit-btn">
+            Send Message →
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DOWNLOAD ──────────────────────────────────────── -->
+<section class="section section-alt" id="download" aria-labelledby="download-title" style="text-align:center">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label" style="justify-content:center" aria-hidden="true">Available Now</div>
+      <h2 class="section-title" id="download-title">Download TRINETRA</h2>
+      <p class="section-desc" style="margin-bottom:40px">
+        Get started with the TRINETRA defense suite. Free for personal use.
+        Enterprise licenses available.
+      </p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <a href="#" class="btn btn-primary btn-xl" id="download-windows-btn">
+          🪟 Download for Windows
+        </a>
+        <a href="#" class="btn btn-ghost btn-xl" id="download-linux-btn">
+          🐧 Download for Linux
+        </a>
+      </div>
+      <p style="margin-top:20px;font-size:12px;color:var(--white-500)">
+        Version 2.1.4 • Requires Windows 10+ or Ubuntu 20.04+ • Free for non-commercial use
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────── -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo" style="display:inline-flex">
+          <div class="nav-logo-icon" aria-hidden="true">🛡</div>
+          <div class="nav-logo-name">TRINE<span style="color:var(--red-bright)">TRA</span></div>
+        </div>
+        <p>Cyber Resilience &amp; Ransomware Defense. Six agents. One mission — your data stays yours.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Product</div>
+        <div class="footer-links">
+          <a href="#overview"      class="footer-link">Overview</a>
+          <a href="#agents"        class="footer-link">Six Agents</a>
+          <a href="#features"      class="footer-link">Features</a>
+          <a href="#download"      class="footer-link">Download</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Resources</div>
+        <div class="footer-links">
+          <a href="#"              class="footer-link">Documentation</a>
+          <a href="#"              class="footer-link">API Reference</a>
+          <a href="#"              class="footer-link">Release Notes</a>
+          <a href="#"              class="footer-link">GitHub</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="#team"          class="footer-link">Team</a>
+          <a href="#contact"       class="footer-link">Contact</a>
+          <a href="#"              class="footer-link">Privacy Policy</a>
+          <a href="#"              class="footer-link">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 TRINETRA Security. All rights reserved.</span>
+      <div style="display:flex;gap:16px">
+        <a href="login.html"  class="footer-link">Dashboard Login</a>
+        <a href="signup.html" class="footer-link">Create Account</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/auth.js"></script>
+<script src="js/landing.js"></script>
+<script>
+  // If user is already logged in, update nav CTA
+  document.addEventListener('DOMContentLoaded', () => {
+    const session = authGetSession();
+    if (session) {
+      const loginBtn = document.getElementById('nav-login-btn');
+      if (loginBtn) {
+        loginBtn.textContent = 'Dashboard';
+        loginBtn.href = 'dashboard.html';
+      }
+    }
+  });
+</script>
+</body>
+</html>
