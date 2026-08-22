@@ -1,43 +1,8 @@
 /**
- * TRINETRA — Mock Authentication Module
- * Swap localStorage for real API calls when backend is ready.
+ * TRINETRA — Database Authentication Module
  */
 
-const AUTH_KEY   = 'trinetra_session';
-const USERS_KEY  = 'trinetra_users';
-
-// ── Seed mock users ──────────────────────────────────────
-const MOCK_USERS = [
-  {
-    id:       'usr_demo',
-    name:     'Demo User',
-    email:    'demo@trinetra.io',
-    password: 'demo1234',
-    role:     'admin',
-    org:      'TRINETRA Security',
-    avatar:   'D',
-  },
-  {
-    id:       'usr_admin',
-    name:     'Priyanshi Saini',
-    email:    'admin@trinetra.io',
-    password: 'admin123',
-    role:     'admin',
-    org:      'TRINETRA HQ',
-    avatar:   'P',
-  },
-];
-
-function _getStoredUsers() {
-  try {
-    const raw = localStorage.getItem(USERS_KEY);
-    return raw ? JSON.parse(raw) : [...MOCK_USERS];
-  } catch { return [...MOCK_USERS]; }
-}
-
-function _saveUsers(users) {
-  localStorage.setItem(USERS_KEY, JSON.stringify(users));
-}
+const AUTH_KEY = 'trinetra_session';
 
 function _getSession() {
   try {
@@ -46,61 +11,58 @@ function _getSession() {
   } catch { return null; }
 }
 
-function _saveSession(user) {
-  const session = {
-    userId:    user.id,
-    name:      user.name,
-    email:     user.email,
-    role:      user.role,
-    org:       user.org,
-    avatar:    user.avatar,
-    loginTime: Date.now(),
-    expiresAt: Date.now() + 24 * 60 * 60 * 1000, // 24h
-  };
-  localStorage.setItem(AUTH_KEY, JSON.stringify(session));
-  return session;
-}
-
 // ── Public API ───────────────────────────────────────────
 
 /**
  * Authenticate with email + password.
- * @returns {{ ok: boolean, session?: object, error?: string }}
+ * @returns {Promise<{ ok: boolean, session?: object, error?: string }>}
  */
-function authLogin(email, password) {
-  const users = _getStoredUsers();
-  const user  = users.find(
-    u => u.email.toLowerCase() === email.toLowerCase() && u.password === password
-  );
-  if (!user) {
-    return { ok: false, error: 'Invalid email or password.' };
+async function authLogin(email, password) {
+  try {
+    const response = await fetch('/api/login', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ email, password })
+    });
+    const result = await response.json();
+    if (result.ok) {
+      localStorage.setItem(AUTH_KEY, JSON.stringify(result.session));
+      return { ok: true, session: result.session };
+    } else {
+      return { ok: false, error: result.error || 'Invalid email or password.' };
+    }
+  } catch (err) {
+    console.error('Login error:', err);
+    return { ok: false, error: 'Connection to database server failed.' };
   }
-  const session = _saveSession(user);
-  return { ok: true, session };
 }
 
 /**
  * Register a new user.
- * @returns {{ ok: boolean, session?: object, error?: string }}
+ * @returns {Promise<{ ok: boolean, session?: object, error?: string }>}
  */
-function authSignup(name, email, password) {
-  const users = _getStoredUsers();
-  if (users.find(u => u.email.toLowerCase() === email.toLowerCase())) {
-    return { ok: false, error: 'An account with this email already exists.' };
+async function authSignup(name, email, password) {
+  try {
+    const response = await fetch('/api/signup', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ name, email, password })
+    });
+    const result = await response.json();
+    if (result.ok) {
+      localStorage.setItem(AUTH_KEY, JSON.stringify(result.session));
+      return { ok: true, session: result.session };
+    } else {
+      return { ok: false, error: result.error || 'Failed to create account.' };
+    }
+  } catch (err) {
+    console.error('Signup error:', err);
+    return { ok: false, error: 'Connection to database server failed.' };
   }
-  const user = {
-    id:       'usr_' + Math.random().toString(36).slice(2, 10),
-    name,
-    email,
-    password,
-    role:     'user',
-    org:      'My Organization',
-    avatar:   name.charAt(0).toUpperCase(),
-  };
-  users.push(user);
-  _saveUsers(users);
-  const session = _saveSession(user);
-  return { ok: true, session };
 }
 
 /**

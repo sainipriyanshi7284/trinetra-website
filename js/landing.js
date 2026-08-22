@@ -1,17 +1,75 @@
 /**
- * TRINETRA — Landing Page Interactions
+ * TRINETRA — Landing Page Interactions & Cyber Aesthetics
  */
 
-document.addEventListener('DOMContentLoaded', () => {
+// ── Web Audio Sound Effects Synthesizer ───────────────────
+class CyberAudioSynth {
+  constructor() {
+    this.ctx = null;
+    this.muted = true;
+  }
+  init() {
+    if (this.ctx) return;
+    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  toggle() {
+    this.muted = !this.muted;
+    if (!this.muted) this.init();
+    return !this.muted;
+  }
+  playTone(freq, type, duration, vol) {
+    if (this.muted) return;
+    this.init();
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume();
+    }
+    try {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+      
+      gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
+      
+      osc.start();
+      osc.stop(this.ctx.currentTime + duration);
+    } catch (e) {
+      // AudioContext fails silently if blocked
+    }
+  }
+  playHover() {
+    this.playTone(900, 'sine', 0.05, 0.03);
+  }
+  playClick() {
+    this.playTone(1300, 'triangle', 0.1, 0.08);
+    setTimeout(() => this.playTone(650, 'sine', 0.04, 0.05), 25);
+  }
+  playWarning() {
+    this.playTone(180, 'sawtooth', 0.35, 0.1);
+    this.playTone(360, 'sawtooth', 0.35, 0.05);
+  }
+  playSuccess() {
+    this.playTone(523.25, 'sine', 0.12, 0.08); // C5
+    setTimeout(() => this.playTone(659.25, 'sine', 0.12, 0.08), 70); // E5
+    setTimeout(() => this.playTone(783.99, 'sine', 0.2, 0.08), 140); // G5
+  }
+}
+window.cyberAudio = new CyberAudioSynth();
 
+// Load sound setting from localStorage
+const storedAudioState = localStorage.getItem('trinetra_audio_enabled') === 'true';
+window.cyberAudio.muted = !storedAudioState;
+
+document.addEventListener('DOMContentLoaded', () => {
   // ── Nav scroll effect ──────────────────────────────────
   const nav = document.getElementById('main-nav');
   window.addEventListener('scroll', () => {
     nav?.classList.toggle('scrolled', window.scrollY > 60);
   });
-
-  // ── Hero particles ─────────────────────────────────────
-  spawnParticles();
 
   // ── Scroll reveal ──────────────────────────────────────
   const revealEls = document.querySelectorAll('.reveal');
@@ -36,29 +94,171 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── Mobile nav ─────────────────────────────────────────
   setupMobileNav();
 
+  // ── Audio Toggle button setup ─────────────────────────
+  setupAudioToggle();
+
+  // ── Custom Cursor setup ───────────────────────────────
+  initCustomCursor();
+
+  // ── Mouse Glow cards setup ────────────────────────────
+  initMouseGlowTracker();
+
+  // ── Hero Terminal setup ───────────────────────────────
+  initHeroTerminal();
+
   // ── Toast utility ──────────────────────────────────────
   window.showToast = showToast;
 });
 
-// ── Particles ─────────────────────────────────────────────
-function spawnParticles() {
-  const hero = document.querySelector('.hero');
-  if (!hero) return;
-
-  for (let i = 0; i < 24; i++) {
-    const p = document.createElement('div');
-    p.className = 'hero-particle';
-    p.style.cssText = `
-      left: ${Math.random() * 100}%;
-      top: ${20 + Math.random() * 70}%;
-      width: ${1 + Math.random() * 3}px;
-      height: ${1 + Math.random() * 3}px;
-      animation-duration: ${4 + Math.random() * 8}s;
-      animation-delay: ${Math.random() * 6}s;
-      opacity: 0;
-    `;
-    hero.appendChild(p);
+// ── Audio Toggle Setup ───────────────────────────────────
+function setupAudioToggle() {
+  const toggle = document.getElementById('audio-toggle-btn');
+  if (!toggle) return;
+  
+  if (!window.cyberAudio.muted) {
+    toggle.classList.add('active');
   }
+  
+  toggle.addEventListener('click', () => {
+    const isMuted = window.cyberAudio.toggle();
+    const active = !isMuted;
+    toggle.classList.toggle('active', active);
+    localStorage.setItem('trinetra_audio_enabled', active);
+    if (active) {
+      window.cyberAudio.playSuccess();
+    }
+  });
+}
+
+// ── Custom Cursor ────────────────────────────────────────
+function initCustomCursor() {
+  const cursor = document.getElementById('custom-cursor');
+  if (!cursor) return;
+  
+  let mouseX = 0, mouseY = 0;
+  let cursorX = 0, cursorY = 0;
+  
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+  
+  function animate() {
+    cursorX += (mouseX - cursorX) * 0.18;
+    cursorY += (mouseY - cursorY) * 0.18;
+    cursor.style.left = `${cursorX}px`;
+    cursor.style.top = `${cursorY}px`;
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+
+  const interactives = 'a, button, select, input, textarea, [role="button"], .nav-item, .quick-action, .flow-node';
+  document.addEventListener('mouseover', (e) => {
+    const target = e.target.closest(interactives);
+    if (target) {
+      cursor.classList.add('hover');
+      if (target.classList.contains('btn-primary') || target.classList.contains('btn-outline-red') || target.id === 'audio-toggle-btn') {
+        cursor.classList.add('danger');
+      }
+      window.cyberAudio.playHover();
+    }
+  });
+  
+  document.addEventListener('mouseout', (e) => {
+    if (e.target.closest(interactives)) {
+      cursor.className = '';
+    }
+  });
+
+  document.addEventListener('click', () => {
+    window.cyberAudio.playClick();
+    cursor.style.transform = 'translate(-50%, -50%) scale(0.7)';
+    setTimeout(() => {
+      cursor.style.transform = 'translate(-50%, -50%)';
+    }, 120);
+  });
+}
+
+
+
+// ── Mouse Glow cards tracker ─────────────────────────────
+function initMouseGlowTracker() {
+  const cards = document.querySelectorAll('.agent-card, .overview-card, .feature-item, .contact-info, .contact-form, .download-card, .hero-terminal');
+  cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mouse-x', `${x}px`);
+      card.style.setProperty('--mouse-y', `${y}px`);
+    });
+  });
+}
+
+// ── Hero Terminal live updates ────────────────────────────
+function initHeroTerminal() {
+  const logEl = document.getElementById('terminal-log');
+  if (!logEl) return;
+  
+  const logLines = [
+    { text: '> TRINETRA security framework initialized.', type: 'info' },
+    { text: '> Watchdog daemon running. Watching 1,204 files.', type: 'info' },
+    { text: '> Gatekeeper monitoring active network sockets.', type: 'info' },
+    { text: '> System integrity status: NOMINAL.', type: 'success' },
+    { text: '> SCANNING: [Client Database, Server Configs, Source Code]', type: 'info' },
+    { text: '> ALERT: Unsigned process execution attempt.', type: 'warning' },
+    { text: '> Process ID: 8941 (unknown_process.exe)', type: 'warning' },
+    { text: '> CRITICAL: Anomalous file modifications in /user/documents.', type: 'danger' },
+    { text: '> Watchdog: Write velocity spiked to 45 writes/second!', type: 'danger' },
+    { text: '> Risk Analyzer: Spiking risk score from 12 to 74.', type: 'danger' },
+    { text: '> Analysis: Entropy spike 7.95 (signature: RANSOMWARE).', type: 'danger' },
+    { text: '> Policy Engine: Classification VALIDATED. Triggering containment.', type: 'warning' },
+    { text: '> Enforcer: Process 8941 terminated. Network interfaces isolated.', type: 'success' },
+    { text: '> Vaultkeeper: Verifying cryptographic backup snapshots...', type: 'info' },
+    { text: '> Vaultkeeper: Restoring client_database.db from V6 (Trusted)...', type: 'success' },
+    { text: '> Vaultkeeper: Restoring system_configs.json from V12 (Trusted)...', type: 'success' },
+    { text: '> RECOVERY COMPLETE. 0 files lost. System status reset to Safe.', type: 'success' },
+  ];
+  
+  let currentLine = 0;
+  
+  function appendLine() {
+    if (currentLine >= logLines.length) {
+      setTimeout(() => {
+        logEl.innerHTML = '';
+        currentLine = 0;
+        appendLine();
+      }, 7000);
+      return;
+    }
+    
+    const line = logLines[currentLine];
+    const el = document.createElement('div');
+    el.className = `terminal-line ${line.type}`;
+    el.textContent = line.text;
+    logEl.appendChild(el);
+    
+    logEl.scrollTop = logEl.scrollHeight;
+    currentLine++;
+    
+    // Play sound if enabled
+    if (window.cyberAudio && !window.cyberAudio.muted) {
+      if (line.type === 'danger') {
+        window.cyberAudio.playWarning();
+      } else {
+        window.cyberAudio.playTone(1500 - currentLine * 35, 'sine', 0.04, 0.008);
+      }
+    }
+    
+    let delay = 1000;
+    if (line.type === 'danger') delay = 500;
+    if (line.type === 'success') delay = 1300;
+    if (line.text.includes('RECOVERY COMPLETE')) delay = 3500;
+    
+    setTimeout(appendLine, delay);
+  }
+  
+  setTimeout(appendLine, 1200);
 }
 
 // ── Counter animation ─────────────────────────────────────
@@ -92,7 +292,6 @@ function setupFlowDiagram() {
   nodes.forEach((node, i) => {
     node.addEventListener('mouseenter', () => {
       nodes.forEach(n => n.classList.remove('highlight'));
-      // Highlight all nodes up to current
       for (let j = 0; j <= i; j++) nodes[j].classList.add('highlight');
     });
     node.addEventListener('mouseleave', () => {
@@ -173,6 +372,13 @@ function showToast(message, type = 'info') {
   toast.className = `toast ${type}`;
   toast.innerHTML = `<span>${icons[type] || 'ℹ'}</span>${message}`;
   container.appendChild(toast);
+  
+  if (window.cyberAudio && !window.cyberAudio.muted) {
+    if (type === 'success') window.cyberAudio.playSuccess();
+    else if (type === 'error') window.cyberAudio.playWarning();
+    else window.cyberAudio.playTone(1000, 'sine', 0.1, 0.04);
+  }
+
   setTimeout(() => {
     toast.style.opacity = '0';
     toast.style.transform = 'translateX(20px)';

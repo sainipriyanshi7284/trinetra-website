@@ -5,6 +5,78 @@
  * and ties the simulation engine to the UI.
  */
 
+// ── Web Audio Sound Effects Synthesizer ───────────────────
+class CyberAudioSynth {
+  constructor() {
+    this.ctx = null;
+    this.muted = true;
+  }
+  init() {
+    if (this.ctx) return;
+    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  toggle() {
+    this.muted = !this.muted;
+    if (!this.muted) this.init();
+    return !this.muted;
+  }
+  playTone(freq, type, duration, vol) {
+    if (this.muted) return;
+    this.init();
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume();
+    }
+    try {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+      
+      gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
+      
+      osc.start();
+      osc.stop(this.ctx.currentTime + duration);
+    } catch (e) {}
+  }
+  playHover() {
+    this.playTone(900, 'sine', 0.05, 0.03);
+  }
+  playClick() {
+    this.playTone(1300, 'triangle', 0.1, 0.08);
+    setTimeout(() => this.playTone(650, 'sine', 0.04, 0.05), 25);
+  }
+  playWarning() {
+    this.playTone(180, 'sawtooth', 0.35, 0.1);
+    this.playTone(360, 'sawtooth', 0.35, 0.05);
+  }
+  playSuccess() {
+    this.playTone(523.25, 'sine', 0.12, 0.08); // C5
+    setTimeout(() => this.playTone(659.25, 'sine', 0.12, 0.08), 70); // E5
+    setTimeout(() => this.playTone(783.99, 'sine', 0.2, 0.08), 140); // G5
+  }
+  speak(text) {
+    if (this.muted) return;
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 1.05;
+      utterance.pitch = 0.95;
+      const voices = window.speechSynthesis.getVoices();
+      const englishVoice = voices.find(v => v.lang.startsWith('en'));
+      if (englishVoice) utterance.voice = englishVoice;
+      window.speechSynthesis.speak(utterance);
+    } catch (e) {}
+  }
+}
+window.cyberAudio = new CyberAudioSynth();
+
+const storedAudioState = localStorage.getItem('trinetra_audio_enabled') === 'true';
+window.cyberAudio.muted = !storedAudioState;
+
 /* ─────────────────────────────────────────────────────────
    INITIALIZATION
 ───────────────────────────────────────────────────────── */
@@ -33,9 +105,90 @@ document.addEventListener('DOMContentLoaded', () => {
   // Simulation
   setupSimulation();
 
+  // Initialize custom cursor, mouse trackers, and audio toggles
+  initDashboardAesthetics();
+
   // Toast utility
   window.showDashToast = showToast;
 });
+
+function initDashboardAesthetics() {
+  // Cursor
+  const cursor = document.getElementById('custom-cursor');
+  if (cursor) {
+    let mouseX = 0, mouseY = 0;
+    let cursorX = 0, cursorY = 0;
+    
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+    
+    function animate() {
+      cursorX += (mouseX - cursorX) * 0.18;
+      cursorY += (mouseY - cursorY) * 0.18;
+      cursor.style.left = `${cursorX}px`;
+      cursor.style.top = `${cursorY}px`;
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
+    const interactives = 'a, button, select, input, textarea, [role="button"], .nav-item, .quick-action, .flow-node, .toggle, .recovery-file-item';
+    document.addEventListener('mouseover', (e) => {
+      const target = e.target.closest(interactives);
+      if (target) {
+        cursor.classList.add('hover');
+        if (target.classList.contains('btn-primary') || target.classList.contains('btn-outline-red') || target.id === 'audio-toggle-btn') {
+          cursor.classList.add('danger');
+        }
+        window.cyberAudio.playHover();
+      }
+    });
+    
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest(interactives)) {
+        cursor.className = '';
+      }
+    });
+
+    document.addEventListener('click', () => {
+      window.cyberAudio.playClick();
+      cursor.style.transform = 'translate(-50%, -50%) scale(0.7)';
+      setTimeout(() => {
+        cursor.style.transform = 'translate(-50%, -50%)';
+      }, 120);
+    });
+  }
+
+  // Mouse Glow Tracker
+  const cards = document.querySelectorAll('.panel-card, .stat-card, .agent-dash-card, .quick-action');
+  cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mouse-x', `${x}px`);
+      card.style.setProperty('--mouse-y', `${y}px`);
+    });
+  });
+
+  // Audio Toggle Button
+  const audioToggle = document.getElementById('audio-toggle-btn');
+  if (audioToggle) {
+    if (!window.cyberAudio.muted) {
+      audioToggle.classList.add('active');
+    }
+    audioToggle.onclick = () => {
+      const isMuted = window.cyberAudio.toggle();
+      const active = !isMuted;
+      audioToggle.classList.toggle('active', active);
+      localStorage.setItem('trinetra_audio_enabled', active);
+      if (active) {
+        window.cyberAudio.playSuccess();
+      }
+    };
+  }
+}
 
 /* ─────────────────────────────────────────────────────────
    USER INFO
@@ -633,13 +786,66 @@ function setupSimulation() {
       simBtn.innerHTML = `<span class="sim-indicator" aria-hidden="true"></span><span>Simulating...</span>`;
     }
     if (simOverlay) simOverlay.classList.add('visible');
+    
+    // Add screen warning siren flash class to body
+    document.body.classList.add('threat-alert-flash');
+
+    // Reset and initialize simulation console logs
+    const consoleEl = document.getElementById('sim-console');
+    if (consoleEl) {
+      consoleEl.innerHTML = '<div class="sim-console-line gray">> TRINETRA Intrusion Mitigation Engine online. Listening to kernel filesystem interrupts...</div>';
+    }
+
     showToast('Attack simulation started!', 'warning');
+    
+    // Sound & Voice warnings
+    window.cyberAudio.playWarning();
+    window.cyberAudio.speak("Intrusion detected. Unknown process spawned. Initializing Trinetra Agent Defense.");
   });
 
   simulation.on('step', ({ event, index, progress }) => {
-    // Update overlay
+    // Update overlay text & progress
     if (simStepText) simStepText.textContent = `${event.icon} ${event.title} — ${event.action}`;
     if (simProgress) simProgress.style.width = `${progress}%`;
+
+    // Append cyber console log
+    const consoleEl = document.getElementById('sim-console');
+    if (consoleEl) {
+      let typeClass = 'gray';
+      if (event.type === 'attack' || event.type === 'threat') typeClass = 'red';
+      else if (event.type === 'detection' || event.type === 'analysis') typeClass = 'yellow';
+      else if (event.type === 'decision' || event.type === 'containment') typeClass = 'cyan';
+      else if (event.type === 'recovery' || event.type === 'resolved') typeClass = 'green';
+      
+      const logLine = document.createElement('div');
+      logLine.className = `sim-console-line ${typeClass}`;
+      logLine.textContent = `[${event.time}] [${event.agentName || 'SYS'}] > ${event.title.toUpperCase()}: ${event.action}`;
+      consoleEl.appendChild(logLine);
+      consoleEl.scrollTop = consoleEl.scrollHeight;
+    }
+
+    // Speech announcements & Audio beeps
+    const speechPrompts = {
+      0: "Attack initiated. Malicious process spawned.",
+      2: "Warning. High velocity writes detected by filesystem watchdog.",
+      4: "Threat classification confirmed. Policy engine triggered containment.",
+      5: "Malicious process terminated. Network connections isolated by Enforcer.",
+      6: "Vaultkeeper recovering files from cryptographic snapshots.",
+      7: "Threat neutralized. Files fully restored."
+    };
+    if (speechPrompts[index]) {
+      window.cyberAudio.speak(speechPrompts[index]);
+    }
+
+    if (window.cyberAudio && !window.cyberAudio.muted) {
+      if (event.type === 'attack' || event.type === 'threat') {
+        window.cyberAudio.playWarning();
+      } else if (event.type === 'resolved') {
+        window.cyberAudio.playSuccess();
+      } else {
+        window.cyberAudio.playTone(850 + index * 75, 'sine', 0.12, 0.04);
+      }
+    }
 
     // Update risk score display
     animateNumber('stat-risk-score', event.riskScore, '', 600);
@@ -678,6 +884,9 @@ function setupSimulation() {
       simBtn.innerHTML = `<span>▶ Run Attack Simulation</span>`;
     }
     if (simOverlay) simOverlay.classList.remove('visible');
+
+    // Remove screen warning siren flash class from body
+    document.body.classList.remove('threat-alert-flash');
 
     // Store incident in mock data
     mockData.currentIncident = incident;
