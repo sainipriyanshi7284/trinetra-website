@@ -3,7 +3,7 @@
  */
 
 const AUTH_KEY = 'trinetra_session';
-const API_BASE = window.location.port === '8000' ? '' : 'http://127.0.0.1:8000';
+const API_BASE = window.location.port === '8000' ? '' : 'https://trinetra-website.onrender.com';
 const GOOGLE_CLIENT_ID = '548435382915-hubfd46jd0h67niu731o8ldt1g55uant.apps.googleusercontent.com';
 
 function _getSession() {
