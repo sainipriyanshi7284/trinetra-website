@@ -634,54 +634,7 @@ html {
 
 /* ── Cyber Security Aesthetics & Interactivity ── */
 
-/* Custom Cursor */
-@media (hover: hover) and (pointer: fine) {
-  body {
-    cursor: none !important;
-  }
-  a, button, select, input, textarea, [role="button"], .nav-item, .quick-action, .flow-node {
-    cursor: none !important;
-  }
-  #custom-cursor {
-    display: block !important;
-    position: fixed;
-    width: 24px;
-    height: 24px;
-    border: 2px solid var(--cyan);
-    border-radius: 50%;
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    z-index: 10000;
-    mix-blend-mode: difference;
-    transition: width 0.15s ease-out, height 0.15s ease-out, border-color 0.15s ease-out, background-color 0.15s ease-out;
-  }
-  #custom-cursor::after {
-    content: '';
-    position: absolute;
-    width: 6px;
-    height: 6px;
-    background: var(--red-bright);
-    border-radius: 50%;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    transition: background-color 0.15s ease-out, transform 0.15s ease-out;
-  }
-  #custom-cursor.hover {
-    width: 36px;
-    height: 36px;
-    border-color: var(--red-bright);
-    background: rgba(255, 40, 68, 0.1);
-  }
-  #custom-cursor.hover::after {
-    background: var(--cyan);
-    transform: translate(-50%, -50%) scale(1.5);
-  }
-}
 
-#custom-cursor {
-  display: none;
-}
 
 /* Cyber Terminal Styling */
 .hero-terminal {

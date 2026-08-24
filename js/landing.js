@@ -97,8 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── Audio Toggle button setup ─────────────────────────
   setupAudioToggle();
 
-  // ── Custom Cursor setup ───────────────────────────────
-  initCustomCursor();
+
 
   // ── Mouse Glow cards setup ────────────────────────────
   initMouseGlowTracker();
@@ -130,54 +129,7 @@ function setupAudioToggle() {
   });
 }
 
-// ── Custom Cursor ────────────────────────────────────────
-function initCustomCursor() {
-  const cursor = document.getElementById('custom-cursor');
-  if (!cursor) return;
-  
-  let mouseX = 0, mouseY = 0;
-  let cursorX = 0, cursorY = 0;
-  
-  document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-  });
-  
-  function animate() {
-    cursorX += (mouseX - cursorX) * 0.18;
-    cursorY += (mouseY - cursorY) * 0.18;
-    cursor.style.left = `${cursorX}px`;
-    cursor.style.top = `${cursorY}px`;
-    requestAnimationFrame(animate);
-  }
-  requestAnimationFrame(animate);
 
-  const interactives = 'a, button, select, input, textarea, [role="button"], .nav-item, .quick-action, .flow-node';
-  document.addEventListener('mouseover', (e) => {
-    const target = e.target.closest(interactives);
-    if (target) {
-      cursor.classList.add('hover');
-      if (target.classList.contains('btn-primary') || target.classList.contains('btn-outline-red') || target.id === 'audio-toggle-btn') {
-        cursor.classList.add('danger');
-      }
-      window.cyberAudio.playHover();
-    }
-  });
-  
-  document.addEventListener('mouseout', (e) => {
-    if (e.target.closest(interactives)) {
-      cursor.className = '';
-    }
-  });
-
-  document.addEventListener('click', () => {
-    window.cyberAudio.playClick();
-    cursor.style.transform = 'translate(-50%, -50%) scale(0.7)';
-    setTimeout(() => {
-      cursor.style.transform = 'translate(-50%, -50%)';
-    }, 120);
-  });
-}
 
 
 

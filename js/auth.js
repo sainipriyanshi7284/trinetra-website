@@ -3,6 +3,8 @@
  */
 
 const AUTH_KEY = 'trinetra_session';
+const API_BASE = window.location.port === '8000' ? '' : 'http://127.0.0.1:8000';
+const GOOGLE_CLIENT_ID = '548435382915-hubfd46jd0h67niu731o8ldt1g55uant.apps.googleusercontent.com';
 
 function _getSession() {
   try {
@@ -19,7 +21,7 @@ function _getSession() {
  */
 async function authLogin(email, password) {
   try {
-    const response = await fetch('/api/login', {
+    const response = await fetch(`${API_BASE}/api/login`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -40,12 +42,38 @@ async function authLogin(email, password) {
 }
 
 /**
+ * Authenticate with Google ID Token.
+ * @returns {Promise<{ ok: boolean, session?: object, error?: string }>}
+ */
+async function authLoginWithGoogle(idToken) {
+  try {
+    const response = await fetch(`${API_BASE}/api/google-login`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ idToken })
+    });
+    const result = await response.json();
+    if (result.ok) {
+      localStorage.setItem(AUTH_KEY, JSON.stringify(result.session));
+      return { ok: true, session: result.session };
+    } else {
+      return { ok: false, error: result.error || 'Google login failed.' };
+    }
+  } catch (err) {
+    console.error('Google login error:', err);
+    return { ok: false, error: 'Connection to database server failed.' };
+  }
+}
+
+/**
  * Register a new user.
  * @returns {Promise<{ ok: boolean, session?: object, error?: string }>}
  */
 async function authSignup(name, email, password) {
   try {
-    const response = await fetch('/api/signup', {
+    const response = await fetch(`${API_BASE}/api/signup`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'

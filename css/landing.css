@@ -912,6 +912,18 @@
   font-size: 14px;
   color: var(--white-700);
 }
+a.contact-item {
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+a.contact-item:hover {
+  color: var(--white);
+}
+a.contact-item:hover .contact-item-icon {
+  border-color: rgba(255, 32, 64, 0.3);
+  background: var(--black-300);
+}
 .contact-item-icon {
   width: 36px; height: 36px;
   background: var(--black-400);

@@ -113,52 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function initDashboardAesthetics() {
-  // Cursor
-  const cursor = document.getElementById('custom-cursor');
-  if (cursor) {
-    let mouseX = 0, mouseY = 0;
-    let cursorX = 0, cursorY = 0;
-    
-    document.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    });
-    
-    function animate() {
-      cursorX += (mouseX - cursorX) * 0.18;
-      cursorY += (mouseY - cursorY) * 0.18;
-      cursor.style.left = `${cursorX}px`;
-      cursor.style.top = `${cursorY}px`;
-      requestAnimationFrame(animate);
-    }
-    requestAnimationFrame(animate);
 
-    const interactives = 'a, button, select, input, textarea, [role="button"], .nav-item, .quick-action, .flow-node, .toggle, .recovery-file-item';
-    document.addEventListener('mouseover', (e) => {
-      const target = e.target.closest(interactives);
-      if (target) {
-        cursor.classList.add('hover');
-        if (target.classList.contains('btn-primary') || target.classList.contains('btn-outline-red') || target.id === 'audio-toggle-btn') {
-          cursor.classList.add('danger');
-        }
-        window.cyberAudio.playHover();
-      }
-    });
-    
-    document.addEventListener('mouseout', (e) => {
-      if (e.target.closest(interactives)) {
-        cursor.className = '';
-      }
-    });
-
-    document.addEventListener('click', () => {
-      window.cyberAudio.playClick();
-      cursor.style.transform = 'translate(-50%, -50%) scale(0.7)';
-      setTimeout(() => {
-        cursor.style.transform = 'translate(-50%, -50%)';
-      }, 120);
-    });
-  }
 
   // Mouse Glow Tracker
   const cards = document.querySelectorAll('.panel-card, .stat-card, .agent-dash-card, .quick-action');
@@ -197,7 +152,16 @@ function populateUser() {
   const avatarEl  = document.getElementById('user-avatar');
   const nameEl    = document.getElementById('user-name');
   const roleEl    = document.getElementById('user-role');
-  if (avatarEl) avatarEl.textContent = session.avatar || session.name?.charAt(0) || 'U';
+  if (avatarEl) {
+    const avatar = session.avatar || session.name?.charAt(0) || 'U';
+    if (avatar.startsWith('http://') || avatar.startsWith('https://') || avatar.startsWith('/')) {
+      avatarEl.innerHTML = `<img src="${avatar}" alt="${session.name}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`;
+      avatarEl.style.background = 'none';
+    } else {
+      avatarEl.textContent = avatar;
+      avatarEl.style.background = '';
+    }
+  }
   if (nameEl)   nameEl.textContent   = session.name;
   if (roleEl)   roleEl.textContent   = session.role === 'admin' ? 'Administrator' : 'User';
 }
