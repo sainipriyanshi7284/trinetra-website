@@ -7,7 +7,7 @@ import urllib.parse
 import time
 import uuid
 
-PORT = 8000
+PORT = int(os.environ.get("PORT", 8000))
 DB_FILE = 'users.db'
 GOOGLE_CLIENT_ID = '548435382915-hubfd46jd0h67niu731o8ldt1g55uant.apps.googleusercontent.com'
 
@@ -227,8 +227,8 @@ if __name__ == '__main__':
     # Enable socket reuse to avoid "Address already in use" errors on restarts
     socketserver.TCPServer.allow_reuse_address = True
     
-    with socketserver.TCPServer(("127.0.0.1", PORT), MyRequestHandler) as httpd:
-        print(f"TRINETRA Secure Database Server running on http://127.0.0.1:{PORT}")
+    with socketserver.TCPServer(("0.0.0.0", PORT), MyRequestHandler) as httpd:
+        print(f"TRINETRA Secure Database Server running on http://0.0.0.0:{PORT}")
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
